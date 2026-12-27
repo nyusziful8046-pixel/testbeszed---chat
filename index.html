@@ -4,33 +4,87 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testbeszéd &amp; Érzelem közösség</title>
-<meta name="description" content="Testbeszéd &amp; Érzelem közösség – őszinte beszélgetések, jelek, lélek.">
+<meta name="description" content="Őszinte beszélgetések, jelek, lélek — Angelika közössége.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#2a0a3d 0%,#4b1166 45%,#7b1e5e 100%);color:#fff;min-height:100vh}
-.wrap{max-width:960px;margin:0 auto;padding:28px 16px 40px}
-header{text-align:center;padding:18px 8px 22px}
-h1{margin:0 0 12px;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;background:linear-gradient(90deg,#e9b8ff,#ff9ad5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.welcome{font-size:clamp(1rem,2.6vw,1.2rem);margin:0 0 10px;color:#f6e8ff}
-.quote{font-style:italic;color:#f3c6e8;margin:0}
-.chat{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);border:2px solid rgba(255,154,213,.55)}
-.chat iframe{display:block;width:100%;height:600px;border:0}
-.rules{text-align:center;color:#efd9ff;margin:18px 8px 0;font-size:.95rem}
-footer{text-align:center;color:#d9b8ea;font-size:.85rem;margin-top:14px}
-@media(max-width:640px){.wrap{padding:16px 8px 28px}.chat iframe{height:70vh;min-height:480px}.chat{border-radius:12px}}
+*{box-sizing:border-box;font-family:'Outfit',system-ui,-apple-system,sans-serif}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(1000px 600px at 20% -10%,#5b21b6 0,transparent 60%),radial-gradient(900px 600px at 90% 0,#9d174d 0,transparent 55%),linear-gradient(180deg,#160726,#0f051c 60%,#1d0833)}
+body.light{background:radial-gradient(1000px 600px at 20% -10%,#e9d5ff 0,transparent 60%),linear-gradient(180deg,#fdf4ff,#fae8ff);color:#3b0764}
+.petal{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:petalFall linear infinite}
+@keyframes petalFall{0%{transform:translateY(-20px) translateX(0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.6}100%{transform:translateY(100vh) translateX(80px) rotate(360deg);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:16px}
+header{position:relative;overflow:hidden;border-radius:24px;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px;background:linear-gradient(120deg,rgba(88,28,135,.92),rgba(157,23,77,.82) 55%,rgba(217,70,239,.65));border:1px solid rgba(168,85,247,.45);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+header:before,header:after{content:"🌸 💜 ✨";position:absolute;font-size:34px;opacity:.55;letter-spacing:18px}
+header:before{top:16px;left:20px}header:after{bottom:14px;right:20px}
+.badges{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.badge{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 10px #22c55e}
+.toggle{cursor:pointer;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:999px;font-weight:700;font-size:13px}
+.toggle:hover{background:rgba(255,255,255,.28)}
+h1{margin:26px 0 4px;font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+.sub{margin:0;font-size:clamp(14px,2.4vw,17px);color:#f5d0fe}
+.welcome{margin:12px 0 0;font-size:clamp(15px,2.6vw,19px);font-weight:600}
+.quote{margin-top:14px;display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);padding:9px 18px;border-radius:999px;font-style:italic;color:#fff}
+main{display:grid;grid-template-columns:320px 1fr;gap:16px;margin-top:16px;align-items:start}
+aside,section.chatbox{border-radius:20px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(168,85,247,.28);box-shadow:0 14px 40px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+body.light aside,body.light section.chatbox{background:rgba(255,255,255,.72)}
+aside h2{margin:4px 0 10px;font-size:15px;letter-spacing:.14em;color:#f0abfc}
+body.light aside h2{color:#a21caf}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.announce{background:linear-gradient(135deg,rgba(217,70,239,.25),rgba(168,85,247,.18));border:1px solid rgba(240,171,252,.4);border-radius:14px;padding:13px 15px;margin-top:14px;line-height:1.55}
+.info{margin-top:14px;line-height:1.6;font-size:14.5px;opacity:.94}
+.music{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;cursor:pointer;color:#fff;font-size:16px;font-weight:800;background:linear-gradient(90deg,#a855f7,#ec4899);box-shadow:0 10px 26px rgba(236,72,153,.4)}
+.music:hover{filter:brightness(1.1)}
+.chathead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 12px;flex-wrap:wrap}
+.chathead b{font-size:18px}.chathead span{opacity:.85;font-size:13.5px}
+.frame{border-radius:16px;overflow:hidden;border:2px solid rgba(240,171,252,.55);background:#fff;box-shadow:0 16px 44px rgba(0,0,0,.4)}
+.frame iframe{display:block;width:100%;height:600px;border:0}
+.rules{text-align:center;margin:14px 6px 0;opacity:.92}
+footer{text-align:center;padding:18px 8px 8px;font-size:12px;letter-spacing:.06em;opacity:.75}
+footer a{color:#f0abfc}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-thumb{background:rgba(168,85,247,.4);border-radius:10px}
+@media(max-width:1100px){main{grid-template-columns:1fr}section.chatbox{order:-1}aside{min-height:0}}
+@media(max-width:640px){.wrap{padding:10px}header{min-height:190px;border-radius:18px}header:before,header:after{font-size:22px}.frame iframe{height:70vh;min-height:480px}}
+@media(max-width:390px){header{min-height:180px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>Testbeszéd &amp; Érzelem közösség</h1>
+<div class="badges"><span class="badge"><span class="dot"></span>VALÓDI KÖZÖS CHAT</span><span><button class="toggle" id="themeBtn" type="button">☀️ Világos</button> <button class="toggle" id="musicBtnTop" type="button">🔊 Spanyol zene: ki</button></span></div>
+<h1>💜 Testbeszéd &amp; Érzelem közösség</h1>
+<p class="sub">Őszinte beszélgetések, jelek, lélek — Angelika közössége</p>
 <p class="welcome">Üdv a Testbeszéd &amp; Érzelem közösségben! Osszd meg, mi van a szívedben. 💜</p>
 <p class="quote">„A testbeszéd nem hazudik – csak meg kell tanulni olvasni.”</p>
 </header>
-<main class="chat">
-<iframe src="https://organizations.minnit.chat/255135989535064/Main" title="Testbeszéd &amp; Érzelem közösség chat" width="100%" height="600" loading="lazy" allow="microphone; camera"></iframe>
+<main>
+<aside>
+<h2>🎬 VIDEÓ</h2>
+<div class="video"><iframe src="https://www.youtube.com/embed/YOxQZPlvceY" title="Videó" loading="lazy" allowfullscreen></iframe></div>
+<button class="music" id="musicBtn" type="button">🔊 Spanyol zene: ki</button>
+<div class="announce"><b>📢 KÖZLEMÉNY</b><br>Üdvözlünk a közösségben! 💜<br>Szeressétek egymást és figyeljetek a jelekre!</div>
+<div class="info"><b>ℹ️ Infó</b><br>Ez már valódi, közös chat: amit itt írsz, azt mindenki látja, és megmarad. Vendégként is írhatsz — csak válassz egy becenevet a chatben.<br><br>🌸 Légy kedves és tiszteletteljes.<br>🚫 Nincs spam és káromkodás.<br>💜 Osszd meg, mi van a szívedben.</div>
+</aside>
+<section class="chatbox">
+<div class="chathead"><b>💬 Közösségi chat</b><span>Írj vendégként is — az üzeneted megmarad 💜</span></div>
+<div class="frame"><iframe src="https://organizations.minnit.chat/255135989535064/Main" title="Testbeszéd &amp; Érzelem közösség chat" width="100%" height="600" loading="lazy" allow="microphone; camera"></iframe></div>
+<p class="rules">Légy kedves és tiszteletteljes másokkal. 💜</p>
+</section>
 </main>
-<p class="rules">Légy kedves és tiszteletteljes másokkal. Nincs spam és káromkodás. 💜</p>
-<footer>Testbeszéd &amp; Érzelem közösség</footer>
+<footer>www.testbeszederzelem.blogspot.com · <a href="https://testbeszederzelem.blogspot.com">Testbeszéd &amp; Érzelem blog</a></footer>
 </div>
+<audio id="spanishMusic" loop preload="none" src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/89/Romanza_espa%C3%B1ola.ogg/Romanza_espa%C3%B1ola.ogg.mp3"></audio>
+<script>
+for(var i=0;i<18;i++){var p=document.createElement('div');p.className='petal';p.textContent='🌸';p.style.left=(Math.random()*100)+'vw';p.style.fontSize=(12+Math.random()*16)+'px';p.style.animationDuration=(9+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(p);}
+var themeBtn=document.getElementById('themeBtn');
+themeBtn.onclick=function(){document.body.classList.toggle('light');themeBtn.textContent=document.body.classList.contains('light')?'🌙 Sötét':'☀️ Világos';};
+var audio=document.getElementById('spanishMusic');
+var btns=[document.getElementById('musicBtn'),document.getElementById('musicBtnTop')];
+function setMusicLabel(){btns.forEach(function(b){b.textContent=audio.paused?'🔊 Spanyol zene: ki':'🔇 Spanyol zene: be';});}
+btns.forEach(function(b){b.onclick=function(){if(audio.paused){audio.play();}else{audio.pause();}setTimeout(setMusicLabel,150);};});
+audio.addEventListener('play',setMusicLabel);audio.addEventListener('pause',setMusicLabel);
+</script>
 </body>
 </html>
